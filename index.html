@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>6-दिन फुल बॉडी वर्कआउट</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #FAFAFA;
@@ -294,7 +291,7 @@
         .ex-thumb-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
         }
 
@@ -681,7 +678,7 @@
         .modal-media img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
         }
 
@@ -778,6 +775,140 @@
         .push-summary-list strong {
             color: var(--text-main);
             font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .day-chips {
+                justify-content: flex-start;
+                gap: 5px;
+                padding-inline: 12px;
+            }
+
+            .day-chip {
+                flex: 0 0 46px;
+                min-width: 46px;
+                padding-inline: 6px;
+            }
+
+            .header-meta {
+                padding-inline: 12px;
+            }
+
+            .muscle-bar {
+                justify-content: flex-start;
+                padding-inline: 12px;
+            }
+
+            .main-feed {
+                padding: 12px 12px 20px;
+            }
+
+            .profile-strip {
+                gap: 8px;
+                padding-inline: 12px;
+            }
+
+            .ex-card {
+                padding: 12px;
+            }
+
+            .ex-thumb-btn {
+                width: 84px;
+                height: 56px;
+            }
+
+            .ex-bottom {
+                gap: 5px;
+            }
+
+            .set-group {
+                gap: 5px;
+            }
+
+            .set-btn {
+                padding-inline: 5px;
+                font-size: 12px;
+            }
+
+            .rest-dock {
+                padding-inline: 12px;
+            }
+
+            .timer-btn {
+                padding-inline: 11px;
+            }
+
+            .timer-btn.secondary {
+                padding-inline: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .day-title {
+                font-size: 16px;
+            }
+
+            .progress-controls {
+                gap: 5px;
+            }
+
+            .reset-mini-btn {
+                padding-inline: 7px;
+            }
+
+            .profile-strip {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .ex-top {
+                gap: 9px;
+            }
+
+            .ex-thumb-btn {
+                width: 72px;
+                height: 52px;
+            }
+
+            .ex-name {
+                font-size: 14px;
+            }
+
+            .ex-cue {
+                white-space: normal;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+            }
+
+            .kg-box {
+                width: 68px;
+                padding-inline: 6px;
+            }
+
+            .kg-input {
+                width: 38px;
+            }
+
+            .timer-readout {
+                gap: 6px;
+            }
+
+            .timer-actions {
+                gap: 4px;
+            }
+
+            .timer-btn {
+                padding-inline: 9px;
+            }
+
+            .modal-backdrop {
+                padding: 8px;
+            }
+
+            .modal-footer {
+                padding: 12px;
+            }
         }
     </style>
 </head>
@@ -921,50 +1052,57 @@
             'use strict';
 
             // Reliable Gym & Exercise Photographs with SVG Data-URI Fallback (never fails even offline)
-            var FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">' +
-                '<rect width="320" height="200" fill="#1F2937"/>' +
-                '<rect x="75" y="94" width="170" height="12" rx="6" fill="#9CA3AF"/>' +
-                '<rect x="52" y="64" width="18" height="72" rx="4" fill="#0F766E"/>' +
-                '<rect x="34" y="74" width="14" height="52" rx="4" fill="#D1D5DB"/>' +
-                '<rect x="250" y="64" width="18" height="72" rx="4" fill="#0F766E"/>' +
-                '<rect x="272" y="74" width="14" height="52" rx="4" fill="#D1D5DB"/>' +
-                '</svg>'
-            );
+            function exerciseIllustration(photo, name) {
+                var person = '#F2F2F2';
+                var accent = '#38BDF8';
+                var skin = '#B8C2CC';
+                var art = '';
 
-            var PHOTOS = {
-                'leg-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Young_man_using_a_leg_press_machine_at_the_gym.jpg?width=640',
-                'goblet-squat': 'https://commons.wikimedia.org/wiki/Special:FilePath/Kettlebell_workout.jpg?width=640',
-                'leg-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/LyingLegCurlMachineExercise.JPG?width=640',
-                'hack-squat': 'https://commons.wikimedia.org/wiki/Special:FilePath/HackSquatMachineExercise.JPG?width=640',
-                'leg-extension': 'https://commons.wikimedia.org/wiki/Special:FilePath/LegExtensionMachineExercise.JPG?width=640',
-                'rdl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fit_young_man_doing_deadlift_exercise_in_gym.jpg?width=640',
-                'calf-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/SeatedCalfRaiseMachineExercise.JPG?width=640',
-                'box-squat': 'https://commons.wikimedia.org/wiki/Special:FilePath/Woman_doing_squat_workout_in_gym_with_barbell.jpg?width=640',
-                'chest-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Girl_doing_chest_press_machine_exercise.jpg?width=640',
-                'bench-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bench_Press.jpg?width=640',
-                'pec-fly': 'https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Priest_Sam%27s_Fitness_Pec_Fly.jpg?width=640',
-                'cable-fly': 'https://commons.wikimedia.org/wiki/Special:FilePath/Chest_flies_with_cable_machine_-_cable_crossover_flies.jpg?width=640',
-                'push-up': 'https://commons.wikimedia.org/wiki/Special:FilePath/A_person_performs_push-ups_on_a_pink_exercise_mat.jpg?width=640',
-                'lat-pulldown': 'https://commons.wikimedia.org/wiki/Special:FilePath/Girl_doing_lat_pulldown_exercise.jpg?width=640',
-                'close-pulldown': 'https://commons.wikimedia.org/wiki/Special:FilePath/PulldownMachineExercise.JPG?width=640',
-                'cable-row': 'https://commons.wikimedia.org/wiki/Special:FilePath/Woman_using_a_seated_cable_row_machine_at_the_gym.jpg?width=640',
-                'db-row': 'https://commons.wikimedia.org/wiki/Special:FilePath/Landmine_Bent-Over_Rows.jpg?width=640',
-                'cable-machine': 'https://commons.wikimedia.org/wiki/Special:FilePath/Multifunctional_cable_and_row_machines_in_a_gym.jpg?width=640',
-                'shoulder-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Health_and_fitness,_military_(shoulder)_press.jpg?width=640',
-                'machine-shoulder': 'https://commons.wikimedia.org/wiki/Special:FilePath/ShoulderPressMachineExercise.JPG?width=640',
-                'lateral-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fitness_model_shoulder_exercise_weight_training_(32004749753).jpg?width=640',
-                'bicep-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Attractive_man_lifting_dumbbell_weight_for_exercise_in_fitness_gym.jpg?width=640',
-                'hammer-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Kurzhantel_hammergriff_15kg0.jpg?width=640',
-                'cable-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Cable_overhead_biceps_extension,_blonde_girl_is_exercising_in_the_gym.jpg?width=640',
-                'tricep-pushdown': 'https://commons.wikimedia.org/wiki/Special:FilePath/CableMachinePushdown.JPG?width=640',
-                'overhead-tricep': 'https://commons.wikimedia.org/wiki/Special:FilePath/DumbbellTricepsExtension.JPG?width=640',
-                'bench-dips': 'https://commons.wikimedia.org/wiki/Special:FilePath/Tricep_Dip_Exercise.jpg?width=640',
-                'plank': 'https://commons.wikimedia.org/wiki/Special:FilePath/Plank.jpg?width=640',
-                'crunch': 'https://commons.wikimedia.org/wiki/Special:FilePath/FloorCrunch.JPG?width=640',
-                'knee-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/SeatedLegRaise.JPG?width=640',
-                'leg-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/Woman_performing_leg_raises_in_a_bright_workout_studio.jpg?width=640'
-            };
+                if (photo === 'leg-press') {
+                    art = '<rect x="60" y="72" width="210" height="18" rx="9" fill="#9CA3AF"/><rect x="250" y="72" width="40" height="18" rx="9" fill="#4B5563"/><circle cx="105" cy="225" r="38" fill="' + person + '"/><path d="M105 225 L190 210 L244 252" fill="none" stroke="' + person + '" stroke-width="28" stroke-linecap="round"/><path d="M190 210 L190 150" fill="none" stroke="' + skin + '" stroke-width="18" stroke-linecap="round"/>';
+                } else if (photo.indexOf('squat') !== -1 || photo === 'rdl' || photo === 'box-squat') {
+                    art = '<circle cx="320" cy="112" r="26" fill="' + skin + '"/><path d="M320 138 L290 215 L260 298" fill="none" stroke="' + person + '" stroke-width="30" stroke-linecap="round"/><path d="M290 215 L350 298" fill="none" stroke="' + person + '" stroke-width="30" stroke-linecap="round"/><rect x="230" y="132" width="180" height="16" rx="8" fill="' + accent + '"/><rect x="232" y="118" width="24" height="44" rx="8" fill="#6B7280"/><rect x="384" y="118" width="24" height="44" rx="8" fill="#6B7280"/>';
+                } else if (photo === 'leg-curl' || photo === 'leg-extension') {
+                    art = '<rect x="95" y="260" width="210" height="18" rx="9" fill="#4B5563"/><circle cx="155" cy="215" r="32" fill="' + skin + '"/><path d="M155 215 L230 245 L320 220" fill="none" stroke="' + person + '" stroke-width="26" stroke-linecap="round"/><rect x="300" y="205" width="62" height="28" rx="14" fill="' + accent + '"/>';
+                } else if (photo === 'calf-raise') {
+                    art = '<circle cx="320" cy="100" r="24" fill="' + skin + '"/><path d="M320 126 L320 240" fill="none" stroke="' + person + '" stroke-width="30" stroke-linecap="round"/><path d="M320 240 L292 290 M320 240 L348 290" fill="none" stroke="' + person + '" stroke-width="22" stroke-linecap="round"/><rect x="265" y="286" width="110" height="14" rx="7" fill="' + accent + '"/>';
+                } else if (photo === 'chest-press' || photo === 'bench-press' || photo === 'pec-fly') {
+                    art = '<rect x="140" y="250" width="360" height="24" rx="12" fill="#9CA3AF"/><circle cx="250" cy="205" r="30" fill="' + skin + '"/><path d="M250 205 L250 250" fill="none" stroke="' + person + '" stroke-width="28"/><path d="M250 205 L190 145 M250 205 L310 145" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/><circle cx="185" cy="140" r="15" fill="' + accent + '"/><circle cx="315" cy="140" r="15" fill="' + accent + '"/>';
+                } else if (photo === 'push-up') {
+                    art = '<circle cx="130" cy="248" r="24" fill="' + skin + '"/><path d="M130 248 L290 260 L430 250" fill="none" stroke="' + person + '" stroke-width="34" stroke-linecap="round"/><path d="M260 270 L245 310 M310 270 L325 310" fill="none" stroke="' + person + '" stroke-width="18" stroke-linecap="round"/><rect x="80" y="314" width="480" height="12" rx="6" fill="#374151"/>';
+                } else if (photo === 'lat-pulldown' || photo === 'close-pulldown') {
+                    art = '<rect x="470" y="55" width="18" height="250" rx="9" fill="#4B5563"/><rect x="180" y="48" width="300" height="16" rx="8" fill="#9CA3AF"/><circle cx="335" cy="160" r="28" fill="' + skin + '"/><path d="M335 188 L335 272" fill="none" stroke="' + person + '" stroke-width="30"/><path d="M335 188 L245 72 M335 188 L425 72" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/><rect x="220" y="58" width="230" height="12" rx="6" fill="' + accent + '"/>';
+                } else if (photo === 'cable-row' || photo === 'db-row') {
+                    art = '<circle cx="230" cy="150" r="28" fill="' + skin + '"/><path d="M230 178 L305 235 L410 220" fill="none" stroke="' + person + '" stroke-width="30" stroke-linecap="round"/><path d="M305 235 L260 290 M305 235 L350 290" fill="none" stroke="' + person + '" stroke-width="22" stroke-linecap="round"/><rect x="410" y="205" width="90" height="18" rx="9" fill="' + accent + '"/>';
+                } else if (photo === 'cable-machine' || photo === 'cable-fly' || photo === 'cable-curl') {
+                    art = '<rect x="100" y="75" width="18" height="240" rx="9" fill="#4B5563"/><rect x="522" y="75" width="18" height="240" rx="9" fill="#4B5563"/><circle cx="320" cy="145" r="28" fill="' + skin + '"/><path d="M320 173 L320 270" fill="none" stroke="' + person + '" stroke-width="30"/><path d="M320 190 L110 120 M320 190 L530 120" fill="none" stroke="' + accent + '" stroke-width="10" stroke-linecap="round"/>';
+                } else if (photo === 'shoulder-press' || photo === 'machine-shoulder') {
+                    art = '<circle cx="320" cy="125" r="26" fill="' + skin + '"/><path d="M320 151 L320 260" fill="none" stroke="' + person + '" stroke-width="30"/><path d="M320 185 L250 140 M320 185 L390 140" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/><circle cx="238" cy="132" r="18" fill="' + accent + '"/><circle cx="402" cy="132" r="18" fill="' + accent + '"/>';
+                } else if (photo === 'lateral-raise') {
+                    art = '<circle cx="320" cy="125" r="26" fill="' + skin + '"/><path d="M320 151 L320 268" fill="none" stroke="' + person + '" stroke-width="30"/><path d="M320 175 L215 180 M320 175 L425 180" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/><circle cx="205" cy="180" r="16" fill="' + accent + '"/><circle cx="435" cy="180" r="16" fill="' + accent + '"/>';
+                } else if (photo === 'bicep-curl' || photo === 'hammer-curl') {
+                    art = '<circle cx="320" cy="105" r="26" fill="' + skin + '"/><path d="M320 131 L320 265" fill="none" stroke="' + person + '" stroke-width="30"/><path d="M320 160 L255 220 M320 160 L385 220" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/><circle cx="248" cy="224" r="18" fill="' + accent + '"/><circle cx="392" cy="224" r="18" fill="' + accent + '"/>';
+                } else if (photo === 'tricep-pushdown' || photo === 'overhead-tricep') {
+                    art = '<rect x="480" y="55" width="18" height="250" rx="9" fill="#4B5563"/><circle cx="320" cy="130" r="26" fill="' + skin + '"/><path d="M320 156 L320 270" fill="none" stroke="' + person + '" stroke-width="30"/><path d="M320 180 L410 180" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/><rect x="400" y="168" width="100" height="14" rx="7" fill="' + accent + '"/>';
+                } else if (photo === 'bench-dips') {
+                    art = '<rect x="120" y="150" width="140" height="28" rx="12" fill="#9CA3AF"/><circle cx="180" cy="130" r="24" fill="' + skin + '"/><path d="M180 154 L280 230 L380 250" fill="none" stroke="' + person + '" stroke-width="30" stroke-linecap="round"/><path d="M280 230 L280 300" fill="none" stroke="' + person + '" stroke-width="20" stroke-linecap="round"/>';
+                } else if (photo === 'plank' || photo === 'push-up') {
+                    art = '<circle cx="125" cy="238" r="24" fill="' + skin + '"/><path d="M125 238 L300 252 L455 248" fill="none" stroke="' + person + '" stroke-width="34" stroke-linecap="round"/><path d="M300 252 L290 310 M455 248 L470 310" fill="none" stroke="' + person + '" stroke-width="18" stroke-linecap="round"/><rect x="70" y="314" width="500" height="12" rx="6" fill="#374151"/>';
+                } else if (photo === 'crunch' || photo === 'knee-raise' || photo === 'leg-raise') {
+                    art = '<rect x="70" y="286" width="500" height="14" rx="7" fill="#374151"/><circle cx="220" cy="220" r="28" fill="' + skin + '"/><path d="M220 248 L330 260 L430 280" fill="none" stroke="' + person + '" stroke-width="30" stroke-linecap="round"/><path d="M330 260 L300 286 M430 280 L455 286" fill="none" stroke="' + person + '" stroke-width="18" stroke-linecap="round"/>';
+                } else {
+                    art = '<circle cx="320" cy="120" r="28" fill="' + skin + '"/><path d="M320 148 L320 265" fill="none" stroke="' + person + '" stroke-width="32" stroke-linecap="round"/><path d="M320 175 L235 245 M320 175 L405 245" fill="none" stroke="' + person + '" stroke-width="22" stroke-linecap="round"/>';
+                }
+
+                var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">' +
+                    '<rect width="640" height="400" fill="#111827"/>' +
+                    '<circle cx="560" cy="70" r="110" fill="#1F2937"/>' +
+                    '<rect x="24" y="24" width="96" height="30" rx="15" fill="#0F766E"/>' +
+                    '<text x="72" y="44" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">FORM</text>' +
+                    art +
+                    '</svg>';
+                return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+            }
 
             // 6-Day Full Body Workout Plan (सोम से शनि) calibrated for 5'9" height & 100 kg body weight
             var WORKOUT_DAYS = [
@@ -1559,12 +1697,12 @@
 
                         var img = document.createElement('img');
                         img.className = 'ex-thumb-img';
-                        img.loading = 'lazy';
+                        img.loading = 'eager';
                         img.alt = ex.name;
-                        img.src = PHOTOS[ex.photo] || FALLBACK_IMG;
+                        img.src = exerciseIllustration(ex.photo, ex.name);
                         img.onerror = function () {
                             this.onerror = null;
-                            this.src = FALLBACK_IMG;
+                            this.src = exerciseIllustration('fallback', ex.name);
                         };
                         thumbBtn.appendChild(img);
 
@@ -1742,10 +1880,10 @@
                 modalMetaEl.textContent = ex.scheme + ' · ' + ex.weight;
                 modalCueEl.textContent = ex.cue;
                 modalImgEl.alt = ex.name;
-                modalImgEl.src = PHOTOS[ex.photo] || FALLBACK_IMG;
+                modalImgEl.src = exerciseIllustration(ex.photo, ex.name);
                 modalImgEl.onerror = function () {
                     this.onerror = null;
-                    this.src = FALLBACK_IMG;
+                    this.src = exerciseIllustration('fallback', ex.name);
                 };
                 photoModalEl.classList.remove('hidden');
             }
