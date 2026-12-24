@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>6-दिन फुल बॉडी वर्कआउट</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAFA;
+            --surface: #FFFFFF;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --border: #EBEBEB;
+            --accent: #0F766E;
+            --accent-soft: #F0FDFA;
+            --font-sans: 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Sticky Header & Top Day Chips */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .day-bar {
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .day-chips {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 10px 16px;
+            overflow-x: auto;
+        }
+
+        .day-chip {
+            flex: 1;
+            min-width: 48px;
+            min-height: 36px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .day-chip:active {
+            transform: scale(0.97);
+        }
+
+        .day-chip.active {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        /* Header Info Row */
+        .header-meta {
+            padding: 12px 16px 10px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .day-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+        }
+
+        .day-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .progress-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .progress-count {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .reset-mini-btn {
+            min-height: 30px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .reset-mini-btn:active {
+            background: var(--bg);
+        }
+
+        /* 3px Progress Bar */
+        .progress-track {
+            margin-top: 10px;
+            height: 3px;
+            width: 100%;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.25s ease-out;
+        }
+
+        /* Muscle Filter Pills */
+        .muscle-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 16px 10px;
+            overflow-x: auto;
+        }
+
+        .muscle-pill {
+            min-height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .muscle-pill.active {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* Main Feed */
+        .main-feed {
+            padding: 14px 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .profile-strip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .profile-strip strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .profile-strip .accent-tag {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .muscle-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding-left: 2px;
+        }
+
+        /* Exercise Card */
+        .ex-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 13px;
+            transition: opacity 0.2s ease;
+        }
+
+        .ex-card.completed {
+            opacity: 0.65;
+        }
+
+        .ex-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ex-thumb-btn {
+            width: 92px;
+            height: 58px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: #EFEFEF;
+            overflow: hidden;
+            flex-shrink: 0;
+            padding: 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .ex-thumb-btn:active {
+            transform: scale(0.97);
+        }
+
+        .ex-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ex-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ex-name {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ex-card.completed .ex-name {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .ex-prescription {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .ex-cue {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ex-bottom {
+            margin-top: 11px;
+            padding-top: 11px;
+            border-top: 1px solid #F2F2F2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .set-group {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .set-btn {
+            flex: 1;
+            min-height: 44px;
+            padding: 0 8px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .set-btn:active {
+            transform: scale(0.97);
+        }
+
+        .set-btn.done {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        .bw-badge {
+            min-height: 44px;
+            padding: 0 11px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kg-box {
+            min-height: 44px;
+            width: 76px;
+            padding: 0 8px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .kg-box:focus-within {
+            border-color: var(--text-main);
+            background: var(--surface);
+        }
+
+        .kg-input {
+            width: 42px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kg-input::placeholder {
+            color: #999999;
+            font-weight: 400;
+        }
+
+        .kg-unit {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 2px;
+        }
+
+        /* Collapsible Timetable & Safety Rules */
+        .info-details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .info-summary {
+            min-height: 48px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            user-select: none;
+        }
+
+        .info-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .info-details[open] .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .chevron-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .timetable-list {
+            padding: 0 16px 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .timetable-row {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timetable-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .timetable-row span:first-child {
+            color: var(--text-muted);
+        }
+
+        .timetable-row span:last-child {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .rules-list {
+            padding: 12px 16px 14px;
+            border-top: 1px solid var(--border);
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .rules-list strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Sticky Bottom Rest Timer Dock */
+        .rest-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        }
+
+        .rest-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .timer-readout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #D4D4D8;
+        }
+
+        .status-dot.running {
+            background: var(--accent);
+            animation: pulseDot 1.2s infinite;
+        }
+
+        .status-dot.paused {
+            background: #F59E0B;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .timer-digits {
+            font-family: 'Inter', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .timer-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timer-btn {
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .timer-btn.primary {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        .timer-btn.secondary {
+            padding: 0 11px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Photo Lightbox Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .modal-close {
+            min-width: 44px;
+            min-height: 44px;
+            border: none;
+            background: var(--bg);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-media {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #18181B;
+            overflow: hidden;
+        }
+
+        .modal-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-footer {
+            padding: 14px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .modal-cue {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            background: var(--text-main);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Push Day Accent Chip & Summary Card */
+        .day-chip.push-chip {
+            border-color: rgba(15, 118, 110, 0.35);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .day-chip.push-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .push-summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .push-summary-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(15, 118, 110, 0.25);
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .push-summary-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .push-summary-list strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header: Top Horizontal Weekday Chips Bar + Metadata & Filter Pills Beneath -->
+    <header class="app-header">
+        <div class="day-bar">
+            <nav id="day-chips" class="container day-chips no-scrollbar" aria-label="सप्ताह के दिन चुनें"></nav>
+        </div>
+
+        <div class="container header-meta">
+            <div class="title-row">
+                <div>
+                    <h1 id="day-title" class="day-title">सोमवार · फुल बॉडी</h1>
+                    <p id="day-subtitle" class="day-subtitle">फाउंडेशन · 50–60 मिनट</p>
+                </div>
+                <div class="progress-controls">
+                    <span id="progress-text" class="progress-count">0/28 सेट</span>
+                    <button type="button" id="reset-day-btn" class="reset-mini-btn">रीसेट</button>
+                </div>
+            </div>
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <nav id="muscle-pills" class="container muscle-bar no-scrollbar" aria-label="मसल ग्रुप फ़िल्टर">
+            <button type="button" class="muscle-pill active" data-muscle="all">सभी</button>
+            <button type="button" class="muscle-pill" data-muscle="legs">पैर</button>
+            <button type="button" class="muscle-pill" data-muscle="chest">छाती</button>
+            <button type="button" class="muscle-pill" data-muscle="back">पीठ</button>
+            <button type="button" class="muscle-pill" data-muscle="shoulders">कंधे</button>
+            <button type="button" class="muscle-pill" data-muscle="arms">हाथ</button>
+            <button type="button" class="muscle-pill" data-muscle="abs">पेट</button>
+        </nav>
+    </header>
+
+    <!-- Single-Column Mobile Feed -->
+    <main class="container main-feed">
+        <div class="profile-strip">
+            <span>प्रोफ़ाइल: <strong>5'9" · 100 kg</strong></span>
+            <span class="accent-tag">RIR 2–3 · 60–90s आराम</span>
+        </div>
+
+        <!-- Workout Cards Container -->
+        <div id="workout-container" style="display: flex; flex-direction: column; gap: 18px;"></div>
+
+        <!-- Push Day Summary & Community Note (shown only on Push tab) -->
+        <div id="push-summary-container" class="hidden"></div>
+
+        <!-- Today's Timetable -->
+        <details class="info-details" open>
+            <summary class="info-summary">
+                <span>आज का टाइम टेबल (50–60 मिनट)</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </summary>
+            <div class="timetable-list">
+                <div class="timetable-row">
+                    <span>ट्रेडमिल वॉर्मअप</span>
+                    <span>5–7 मिनट</span>
+                </div>
+                <div class="timetable-row">
+                    <span>वेट ट्रेनिंग (फुल बॉडी)</span>
+                    <span style="color: var(--accent);">40 मिनट</span>
+                </div>
+                <div class="timetable-row">
+                    <span>हल्की वॉक</span>
+                    <span>5 मिनट</span>
+                </div>
+                <div class="timetable-row">
+                    <span>कूल डाउन और स्ट्रेचिंग</span>
+                    <span>3 मिनट</span>
+                </div>
+            </div>
+        </details>
+
+        <!-- 4 Safety Rules -->
+        <details class="info-details">
+            <summary class="info-summary">
+                <span>जरूरी सुरक्षा नियम (6-दिन प्लान)</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </summary>
+            <ul class="rules-list">
+                <li>• <strong>पहले दिन भारी वजन न उठाएं:</strong> सुझाए गए शुरुआती kg से शुरू करें ताकि जोड़ सुरक्षित रहें।</li>
+                <li>• <strong>हर सेट के बीच 60–90 सेकंड आराम:</strong> सांस सामान्य होने के बाद अगला सेट लगाएं।</li>
+                <li>• <strong>2–3 रेप्स की क्षमता बचाकर रखें:</strong> रोज़ फुल बॉडी ट्रेनिंग है, इसलिए बिल्कुल फेलियर तक न जाएं।</li>
+                <li>• <strong>तेज दर्द हो तो तुरंत रोकें:</strong> घुटने, कंधे या कमर में चुभन होने पर एक्सरसाइज बदल दें।</li>
+            </ul>
+        </details>
+    </main>
+
+    <!-- Bottom Sticky Rest Timer Bar -->
+    <footer class="rest-dock">
+        <div class="container rest-inner">
+            <div class="timer-readout">
+                <span id="timer-dot" class="status-dot"></span>
+                <div>
+                    <div id="timer-display" class="timer-digits">01:00</div>
+                    <div id="timer-label" class="timer-label">रेस्ट टाइमर</div>
+                </div>
+            </div>
+            <div class="timer-actions">
+                <button type="button" id="btn-60s" class="timer-btn">60s</button>
+                <button type="button" id="btn-90s" class="timer-btn primary">90s</button>
+                <button type="button" id="btn-pause" class="timer-btn secondary hidden">रोकें</button>
+                <button type="button" id="btn-reset-timer" class="timer-btn secondary hidden">रीसेट</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Photo Zoom Lightbox Modal -->
+    <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card" id="modal-card-box">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title" class="modal-title"></h2>
+                    <div id="modal-meta" class="modal-meta"></div>
+                </div>
+                <button type="button" id="modal-close-btn" class="modal-close" aria-label="बंद करें">✕</button>
+            </div>
+            <div class="modal-media">
+                <img id="modal-img" src="" alt="">
+            </div>
+            <div class="modal-footer">
+                <div class="modal-tag">सही फॉर्म और मशीन गाइड</div>
+                <p id="modal-cue" class="modal-cue"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Reliable Gym & Exercise Photographs with SVG Data-URI Fallback (never fails even offline)
+            var FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">' +
+                '<rect width="320" height="200" fill="#1F2937"/>' +
+                '<rect x="75" y="94" width="170" height="12" rx="6" fill="#9CA3AF"/>' +
+                '<rect x="52" y="64" width="18" height="72" rx="4" fill="#0F766E"/>' +
+                '<rect x="34" y="74" width="14" height="52" rx="4" fill="#D1D5DB"/>' +
+                '<rect x="250" y="64" width="18" height="72" rx="4" fill="#0F766E"/>' +
+                '<rect x="272" y="74" width="14" height="52" rx="4" fill="#D1D5DB"/>' +
+                '</svg>'
+            );
+
+            var PHOTOS = {
+                'leg-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Young_man_using_a_leg_press_machine_at_the_gym.jpg?width=640',
+                'goblet-squat': 'https://commons.wikimedia.org/wiki/Special:FilePath/Kettlebell_workout.jpg?width=640',
+                'leg-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/LyingLegCurlMachineExercise.JPG?width=640',
+                'hack-squat': 'https://commons.wikimedia.org/wiki/Special:FilePath/HackSquatMachineExercise.JPG?width=640',
+                'leg-extension': 'https://commons.wikimedia.org/wiki/Special:FilePath/LegExtensionMachineExercise.JPG?width=640',
+                'rdl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fit_young_man_doing_deadlift_exercise_in_gym.jpg?width=640',
+                'calf-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/SeatedCalfRaiseMachineExercise.JPG?width=640',
+                'box-squat': 'https://commons.wikimedia.org/wiki/Special:FilePath/Woman_doing_squat_workout_in_gym_with_barbell.jpg?width=640',
+                'chest-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Girl_doing_chest_press_machine_exercise.jpg?width=640',
+                'bench-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bench_Press.jpg?width=640',
+                'pec-fly': 'https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Priest_Sam%27s_Fitness_Pec_Fly.jpg?width=640',
+                'cable-fly': 'https://commons.wikimedia.org/wiki/Special:FilePath/Chest_flies_with_cable_machine_-_cable_crossover_flies.jpg?width=640',
+                'push-up': 'https://commons.wikimedia.org/wiki/Special:FilePath/A_person_performs_push-ups_on_a_pink_exercise_mat.jpg?width=640',
+                'lat-pulldown': 'https://commons.wikimedia.org/wiki/Special:FilePath/Girl_doing_lat_pulldown_exercise.jpg?width=640',
+                'close-pulldown': 'https://commons.wikimedia.org/wiki/Special:FilePath/PulldownMachineExercise.JPG?width=640',
+                'cable-row': 'https://commons.wikimedia.org/wiki/Special:FilePath/Woman_using_a_seated_cable_row_machine_at_the_gym.jpg?width=640',
+                'db-row': 'https://commons.wikimedia.org/wiki/Special:FilePath/Landmine_Bent-Over_Rows.jpg?width=640',
+                'cable-machine': 'https://commons.wikimedia.org/wiki/Special:FilePath/Multifunctional_cable_and_row_machines_in_a_gym.jpg?width=640',
+                'shoulder-press': 'https://commons.wikimedia.org/wiki/Special:FilePath/Health_and_fitness,_military_(shoulder)_press.jpg?width=640',
+                'machine-shoulder': 'https://commons.wikimedia.org/wiki/Special:FilePath/ShoulderPressMachineExercise.JPG?width=640',
+                'lateral-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fitness_model_shoulder_exercise_weight_training_(32004749753).jpg?width=640',
+                'bicep-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Attractive_man_lifting_dumbbell_weight_for_exercise_in_fitness_gym.jpg?width=640',
+                'hammer-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Kurzhantel_hammergriff_15kg0.jpg?width=640',
+                'cable-curl': 'https://commons.wikimedia.org/wiki/Special:FilePath/Cable_overhead_biceps_extension,_blonde_girl_is_exercising_in_the_gym.jpg?width=640',
+                'tricep-pushdown': 'https://commons.wikimedia.org/wiki/Special:FilePath/CableMachinePushdown.JPG?width=640',
+                'overhead-tricep': 'https://commons.wikimedia.org/wiki/Special:FilePath/DumbbellTricepsExtension.JPG?width=640',
+                'bench-dips': 'https://commons.wikimedia.org/wiki/Special:FilePath/Tricep_Dip_Exercise.jpg?width=640',
+                'plank': 'https://commons.wikimedia.org/wiki/Special:FilePath/Plank.jpg?width=640',
+                'crunch': 'https://commons.wikimedia.org/wiki/Special:FilePath/FloorCrunch.JPG?width=640',
+                'knee-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/SeatedLegRaise.JPG?width=640',
+                'leg-raise': 'https://commons.wikimedia.org/wiki/Special:FilePath/Woman_performing_leg_raises_in_a_bright_workout_studio.jpg?width=640'
+            };
+
+            // 6-Day Full Body Workout Plan (सोम से शनि) calibrated for 5'9" height & 100 kg body weight
+            var WORKOUT_DAYS = [
+                {
+                    day: 1,
+                    shortName: 'सोम',
+                    fullName: 'सोमवार',
+                    focus: 'फाउंडेशन · 50–60 मिनट',
+                    sections: [
+                        {
+                            id: 'legs',
+                            title: '1. लेग्स (पैर)',
+                            exercises: [
+                                { id: 'd1-e1', name: 'लेग प्रेस', sets: 3, scheme: '3 × 12', weight: '40–50 kg', defaultKg: '45', photo: 'leg-press', cue: 'पैर कंधों की चौड़ाई पर रखें, घुटने अंदर न झुकने दें।', bw: false },
+                                { id: 'd1-e2', name: 'गॉब्लेट स्क्वाट', sets: 2, scheme: '2 × 12', weight: '8–10 kg', defaultKg: '9', photo: 'goblet-squat', cue: 'डंबल छाती के पास पकड़कर एड़ियों पर जोर देते हुए बैठें।', bw: false },
+                                { id: 'd1-e3', name: 'लेग कर्ल मशीन', sets: 2, scheme: '2 × 12', weight: '20–25 kg', defaultKg: '20', photo: 'leg-curl', cue: 'पैड को टखनों के ठीक ऊपर सेट करें और धीरे वापस लाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'chest',
+                            title: '2. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'd1-e4', name: 'चेस्ट प्रेस मशीन', sets: 3, scheme: '3 × 12', weight: '15–25 kg', defaultKg: '20', photo: 'chest-press', cue: 'सीट की ऊँचाई ऐसी रखें कि हैंडल छाती के बीच रहें।', bw: false },
+                                { id: 'd1-e5', name: 'इनक्लाइन डंबल प्रेस', sets: 2, scheme: '2 × 12', weight: '7.5–10 kg × 2', defaultKg: '7.5', photo: 'bench-press', cue: '30° बेंच पर कमर स्थिर रखकर डंबल ऊपर प्रेस करें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'back',
+                            title: '3. बैक (पीठ)',
+                            exercises: [
+                                { id: 'd1-e6', name: 'लैट पुलडाउन', sets: 3, scheme: '3 × 12', weight: '25–30 kg', defaultKg: '25', photo: 'lat-pulldown', cue: 'छाती हल्की ऊपर रखकर बार को कॉलरबोन तक खींचें।', bw: false },
+                                { id: 'd1-e7', name: 'सीटेड केबल रो', sets: 2, scheme: '2 × 12', weight: '20–25 kg', defaultKg: '20', photo: 'cable-row', cue: 'कंधों को पीछे दबाते हुए हैंडल नाभि की ओर लाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '4. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'd1-e8', name: 'सीटेड डंबल शोल्डर प्रेस', sets: 2, scheme: '2 × 12', weight: '5–7.5 kg × 2', defaultKg: '5', photo: 'shoulder-press', cue: 'कमर को बेंच से सटाकर रखें और डंबल ऊपर प्रेस करें।', bw: false },
+                                { id: 'd1-e9', name: 'डंबल लेटरल रेज', sets: 2, scheme: '2 × 12', weight: '2.5–4 kg × 2', defaultKg: '3', photo: 'lateral-raise', cue: 'कोहनी हल्की मोड़कर डंबल कंधों की ऊँचाई तक उठाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '5. बाइसेप्स और ट्राइसेप्स',
+                            exercises: [
+                                { id: 'd1-e10', name: 'डंबल बाइसेप्स कर्ल', sets: 2, scheme: '2 × 12', weight: '5–7.5 kg × 2', defaultKg: '5', photo: 'bicep-curl', cue: 'कोहनी शरीर के पास स्थिर रखें, झटका न दें।', bw: false },
+                                { id: 'd1-e11', name: 'केबल ट्राइसेप्स पुशडाउन', sets: 2, scheme: '2 × 12', weight: '12–15 kg', defaultKg: '12.5', photo: 'tricep-pushdown', cue: 'ऊपरी बांह स्थिर रखकर हैंडल को नीचे दबाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'abs',
+                            title: '6. पेट (Abs)',
+                            exercises: [
+                                { id: 'd1-e12', name: 'प्लैंक', sets: 2, scheme: '2 × 30 सेकंड', weight: 'बॉडीवेट', defaultKg: '', photo: 'plank', cue: 'सिर से एड़ी तक शरीर एक सीधी रेखा में रखें।', bw: true },
+                                { id: 'd1-e13', name: 'रिवर्स क्रंच', sets: 2, scheme: '2 × 12', weight: 'बॉडीवेट', defaultKg: '', photo: 'crunch', cue: 'कमर को मैट पर स्थिर रखकर घुटने छाती की ओर लाएं।', bw: true }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: 2,
+                    shortName: 'मंगल',
+                    fullName: 'मंगलवार',
+                    focus: 'डंबल और केबल फोकस · 50–60 मिनट',
+                    sections: [
+                        {
+                            id: 'legs',
+                            title: '1. लेग्स (पैर)',
+                            exercises: [
+                                { id: 'd2-e1', name: 'हैक स्क्वाट मशीन', sets: 3, scheme: '3 × 12', weight: '20–30 kg', defaultKg: '25', photo: 'hack-squat', cue: 'पीठ को पैड से सटाकर नियंत्रित गहराई तक स्क्वाट करें।', bw: false },
+                                { id: 'd2-e2', name: 'लेग एक्सटेंशन मशीन', sets: 2, scheme: '2 × 12', weight: '20–25 kg', defaultKg: '20', photo: 'leg-extension', cue: 'पैरों को सीधा करते समय ऊपर 1 सेकंड रुकें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'chest',
+                            title: '2. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'd2-e3', name: 'फ्लैट डंबल बेंच प्रेस', sets: 3, scheme: '3 × 12', weight: '7.5–10 kg × 2', defaultKg: '7.5', photo: 'bench-press', cue: 'डंबल छाती के बगल से ऊपर सीधा प्रेस करें।', bw: false },
+                                { id: 'd2-e4', name: 'पेक डेक फ्लाई मशीन', sets: 2, scheme: '2 × 12', weight: '15–20 kg', defaultKg: '15', photo: 'pec-fly', cue: 'कोहनी हल्की मुड़ी रखें और दोनों पैड सामने मिलाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'back',
+                            title: '3. बैक (पीठ)',
+                            exercises: [
+                                { id: 'd2-e5', name: 'वन-आर्म डंबल रो', sets: 3, scheme: '3 × 12', weight: '10–12.5 kg', defaultKg: '10', photo: 'db-row', cue: 'बेंच पर एक हाथ टिकाकर डंबल को कमर की ओर खींचें।', bw: false },
+                                { id: 'd2-e6', name: 'क्लोज-ग्रिप लैट पुलडाउन', sets: 2, scheme: '2 × 12', weight: '25–30 kg', defaultKg: '25', photo: 'close-pulldown', cue: 'वी-हैंडल को ऊपरी छाती तक खींचें और धीरे ऊपर छोड़ें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '4. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'd2-e7', name: 'मशीन शोल्डर प्रेस', sets: 2, scheme: '2 × 12', weight: '10–15 kg', defaultKg: '12.5', photo: 'machine-shoulder', cue: 'सीट सेट करके हैंडल को ऊपर स्मूद प्रेस करें।', bw: false },
+                                { id: 'd2-e8', name: 'रिवर्स पेक डेक रियर डेल्ट', sets: 2, scheme: '2 × 12', weight: '10–15 kg', defaultKg: '10', photo: 'pec-fly', cue: 'मशीन की ओर मुंह करके बैठें और हाथों को पीछे खोलें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '5. बाइसेप्स और ट्राइसेप्स',
+                            exercises: [
+                                { id: 'd2-e9', name: 'हैमर कर्ल', sets: 2, scheme: '2 × 12', weight: '5–7.5 kg × 2', defaultKg: '5', photo: 'hammer-curl', cue: 'हथेलियों को आमने-सामने रखकर डंबल ऊपर उठाएं।', bw: false },
+                                { id: 'd2-e10', name: 'ओवरहेड डंबल ट्राइसेप एक्सटेंशन', sets: 2, scheme: '2 × 12', weight: '7.5–10 kg', defaultKg: '7.5', photo: 'overhead-tricep', cue: 'दोनों हाथों से एक डंबल पकड़कर सिर के पीछे से ऊपर उठाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'abs',
+                            title: '6. पेट (Abs)',
+                            exercises: [
+                                { id: 'd2-e11', name: 'डेड बग', sets: 2, scheme: '2 × 10/साइड', weight: 'बॉडीवेट', defaultKg: '', photo: 'leg-raise', cue: 'कमर जमीन से सटाकर विपरीत हाथ और पैर धीरे फैलाएं।', bw: true },
+                                { id: 'd2-e12', name: 'केबल क्रंच', sets: 2, scheme: '2 × 12', weight: '15–20 kg', defaultKg: '15', photo: 'cable-machine', cue: 'घुटनों के बल बैठकर रस्सी पकड़ें और पेट को मोड़ें।', bw: false }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: 3,
+                    shortName: 'बुध',
+                    fullName: 'बुधवार',
+                    focus: 'लो-इम्पैक्ट और बैलेंस · 50–60 मिनट',
+                    sections: [
+                        {
+                            id: 'legs',
+                            title: '1. लेग्स (पैर)',
+                            exercises: [
+                                { id: 'd3-e1', name: 'डंबल रोमानियन डेडलिफ्ट', sets: 3, scheme: '3 × 12', weight: '10–12.5 kg × 2', defaultKg: '10', photo: 'rdl', cue: 'पीठ सीधी रखते हुए कूल्हों को पीछे धकेलें।', bw: false },
+                                { id: 'd3-e2', name: 'स्टैंडिंग काफ़ रेज मशीन', sets: 2, scheme: '2 × 15', weight: '25–35 kg', defaultKg: '30', photo: 'calf-raise', cue: 'पंजों पर पूरा ऊपर उठें और नीचे स्ट्रेच महसूस करें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'chest',
+                            title: '2. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'd3-e3', name: 'इनक्लाइन चेस्ट प्रेस मशीन', sets: 3, scheme: '3 × 12', weight: '15–20 kg', defaultKg: '15', photo: 'chest-press', cue: 'ऊपरी छाती पर फोकस करते हुए नियंत्रित प्रेस करें।', bw: false },
+                                { id: 'd3-e4', name: 'केबल चेस्ट फ्लाई', sets: 2, scheme: '2 × 12', weight: '7.5–10 kg/साइड', defaultKg: '7.5', photo: 'cable-fly', cue: 'दोनों केबल हैंडल को छाती के सामने मिलाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'back',
+                            title: '3. बैक (पीठ)',
+                            exercises: [
+                                { id: 'd3-e5', name: 'सीटेड मशीन रो', sets: 3, scheme: '3 × 12', weight: '20–25 kg', defaultKg: '20', photo: 'cable-row', cue: 'छाती पैड से सटाकर हैंडल पीछे खींचें।', bw: false },
+                                { id: 'd3-e6', name: 'स्ट्रेट-आर्म केबल पुलडाउन', sets: 2, scheme: '2 × 12', weight: '12–15 kg', defaultKg: '12.5', photo: 'cable-machine', cue: 'हाथ सीधे रखकर बार को जांघों तक नीचे दबाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '4. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'd3-e7', name: 'डंबल फ्रंट रेज', sets: 2, scheme: '2 × 12', weight: '3–5 kg × 2', defaultKg: '4', photo: 'lateral-raise', cue: 'एक-एक या दोनों डंबल कंधे की ऊँचाई तक सामने उठाएं।', bw: false },
+                                { id: 'd3-e8', name: 'केबल फेस पुल', sets: 2, scheme: '2 × 15', weight: '10–12.5 kg', defaultKg: '10', photo: 'cable-machine', cue: 'रस्सी को माथे की ओर खींचें और कोहनियां बाहर रखें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '5. बाइसेप्स और ट्राइसेप्स',
+                            exercises: [
+                                { id: 'd3-e9', name: 'केबल बाइसेप्स कर्ल', sets: 2, scheme: '2 × 12', weight: '10–15 kg', defaultKg: '12.5', photo: 'cable-curl', cue: 'कोहनियों को स्थिर रखकर हैंडल ऊपर कर्ल करें।', bw: false },
+                                { id: 'd3-e10', name: 'रोप ट्राइसेप्स पुशडाउन', sets: 2, scheme: '2 × 12', weight: '12–15 kg', defaultKg: '12.5', photo: 'tricep-pushdown', cue: 'नीचे आकर रस्सी के सिरों को बाहर की ओर खोलें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'abs',
+                            title: '6. पेट (Abs)',
+                            exercises: [
+                                { id: 'd3-e11', name: 'बर्ड-डॉग होल्ड', sets: 2, scheme: '2 × 10/साइड', weight: 'बॉडीवेट', defaultKg: '', photo: 'plank', cue: 'चारों हाथ-पैर पर रहकर विपरीत हाथ और पैर सीधा फैलाएं।', bw: true },
+                                { id: 'd3-e12', name: 'नी रेज', sets: 2, scheme: '2 × 12', weight: 'बॉडीवेट', defaultKg: '', photo: 'knee-raise', cue: 'बेंच या कैप्टन चेयर पर घुटनों को धीरे ऊपर उठाएं।', bw: true }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: 4,
+                    shortName: 'गुरु',
+                    fullName: 'गुरुवार',
+                    focus: 'स्ट्रेंथ बिल्डिंग · 50–60 मिनट',
+                    sections: [
+                        {
+                            id: 'legs',
+                            title: '1. लेग्स (पैर)',
+                            exercises: [
+                                { id: 'd4-e1', name: 'वाइड-स्टांस लेग प्रेस', sets: 3, scheme: '3 × 12', weight: '45–55 kg', defaultKg: '50', photo: 'leg-press', cue: 'पैरों को थोड़ा चौड़ा रखकर इनर थाई और ग्लूट्स पर जोर दें।', bw: false },
+                                { id: 'd4-e2', name: 'सीटेड लेग कर्ल', sets: 2, scheme: '2 × 12', weight: '20–25 kg', defaultKg: '22.5', photo: 'leg-curl', cue: 'पैड को नीचे खींचते समय हैमस्ट्रिंग को स्क्वीज़ करें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'chest',
+                            title: '2. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'd4-e3', name: 'फ्लैट चेस्ट प्रेस मशीन', sets: 3, scheme: '3 × 12', weight: '20–25 kg', defaultKg: '20', photo: 'chest-press', cue: 'कंधों को पीछे टिकाकर हैंडल सामने प्रेस करें।', bw: false },
+                                { id: 'd4-e4', name: 'डंबल पुलओवर', sets: 2, scheme: '2 × 12', weight: '10–12.5 kg', defaultKg: '10', photo: 'bench-press', cue: 'बेंच पर लेटकर डंबल सिर के पीछे ले जाएं और वापस लाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'back',
+                            title: '3. बैक (पीठ)',
+                            exercises: [
+                                { id: 'd4-e5', name: 'वाइड-ग्रिप लैट पुलडाउन', sets: 3, scheme: '3 × 12', weight: '25–30 kg', defaultKg: '27.5', photo: 'lat-pulldown', cue: 'चौड़ी पकड़ से बार को ऊपरी छाती तक खींचें।', bw: false },
+                                { id: 'd4-e6', name: 'चेस्ट-सपोर्टेड टी-बार/मशीन रो', sets: 2, scheme: '2 × 12', weight: '15–20 kg', defaultKg: '17.5', photo: 'cable-row', cue: 'कमर पर बिना दबाव डाले पीठ के मध्य भाग से खींचें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '4. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'd4-e7', name: 'अर्नोल्ड डंबल प्रेस', sets: 2, scheme: '2 × 12', weight: '5–7.5 kg × 2', defaultKg: '5', photo: 'shoulder-press', cue: 'हथेलियां अपनी ओर रखकर शुरू करें और ऊपर घुमाते हुए प्रेस करें।', bw: false },
+                                { id: 'd4-e8', name: 'केबल लेटरल रेज', sets: 2, scheme: '2 × 12', weight: '2.5–5 kg', defaultKg: '2.5', photo: 'cable-machine', cue: 'लो पुली से एक-एक हाथ को कंधे की ऊँचाई तक उठाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '5. बाइसेप्स और ट्राइसेप्स',
+                            exercises: [
+                                { id: 'd4-e9', name: 'प्रीचर कर्ल मशीन', sets: 2, scheme: '2 × 12', weight: '10–15 kg', defaultKg: '12.5', photo: 'bicep-curl', cue: 'ऊपरी बांह को पैड पर टिकाकर पूरा कर्ल करें।', bw: false },
+                                { id: 'd4-e10', name: 'बेंच डिप्स', sets: 2, scheme: '2 × 10', weight: 'बॉडीवेट', defaultKg: '', photo: 'bench-dips', cue: 'घुटने मोड़कर रखें और कोहनियों को पीछे मोड़ते हुए नीचे जाएं।', bw: true }
+                            ]
+                        },
+                        {
+                            id: 'abs',
+                            title: '6. पेट (Abs)',
+                            exercises: [
+                                { id: 'd4-e11', name: 'साइड प्लैंक', sets: 2, scheme: '2 × 25 सेकंड/साइड', weight: 'बॉडीवेट', defaultKg: '', photo: 'plank', cue: 'कोहनी कंधे के नीचे रखकर कमर को ऊपर सीधा उठाएं।', bw: true },
+                                { id: 'd4-e12', name: 'हील टच क्रंच', sets: 2, scheme: '2 × 15', weight: 'बॉडीवेट', defaultKg: '', photo: 'crunch', cue: 'कंधों को हल्का उठाकर बारी-बारी एड़ियों को छुएं।', bw: true }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: 5,
+                    shortName: 'शुक्र',
+                    fullName: 'शुक्रवार',
+                    focus: 'पोस्टर और स्टेबिलिटी · 50–60 मिनट',
+                    sections: [
+                        {
+                            id: 'legs',
+                            title: '1. लेग्स (पैर)',
+                            exercises: [
+                                { id: 'd5-e1', name: 'बॉक्स/बेंच सपोर्टेड स्क्वाट', sets: 3, scheme: '3 × 12', weight: 'बॉडीवेट या 5 kg', defaultKg: '5', photo: 'box-squat', cue: 'बेंच को हल्का छूकर एड़ियों से जोर लगाते हुए खड़े हों।', bw: false },
+                                { id: 'd5-e2', name: 'लेग एक्सटेंशन', sets: 2, scheme: '2 × 12', weight: '20–25 kg', defaultKg: '22.5', photo: 'leg-extension', cue: 'नियंत्रित गति से पैर सीधा करें और धीरे नीचे लाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'chest',
+                            title: '2. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'd5-e3', name: 'डंबल फ्लैट प्रेस', sets: 3, scheme: '3 × 12', weight: '7.5–10 kg × 2', defaultKg: '8', photo: 'bench-press', cue: 'कोहनियों को 45° कोण पर रखकर ऊपर प्रेस करें।', bw: false },
+                                { id: 'd5-e4', name: 'पुश-अप्स (इनक्लाइन बेंच पर)', sets: 2, scheme: '2 × 10', weight: 'बॉडीवेट', defaultKg: '', photo: 'push-up', cue: 'बेंच के किनारे हाथ रखकर शरीर सीधा रखते हुए पुश-अप करें।', bw: true }
+                            ]
+                        },
+                        {
+                            id: 'back',
+                            title: '3. बैक (पीठ)',
+                            exercises: [
+                                { id: 'd5-e5', name: 'न्यूट्रल-ग्रिप केबल रो', sets: 3, scheme: '3 × 12', weight: '20–25 kg', defaultKg: '22.5', photo: 'cable-row', cue: 'हथेलियां आमने-सामने रखकर हैंडल पेट की ओर खींचें।', bw: false },
+                                { id: 'd5-e6', name: 'बैक एक्सटेंशन हाइपर बेंच', sets: 2, scheme: '2 × 12', weight: 'बॉडीवेट', defaultKg: '', photo: 'rdl', cue: 'पीठ को ज्यादा पीछे न मोड़ें, केवल सीधी रेखा तक उठें।', bw: true }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '4. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'd5-e7', name: 'डंबल श्रग्स', sets: 2, scheme: '2 × 15', weight: '10–12.5 kg × 2', defaultKg: '10', photo: 'lateral-raise', cue: 'कंधों को कानों की तरफ ऊपर उठाएं और 1 सेकंड रुकें।', bw: false },
+                                { id: 'd5-e8', name: 'बेंट-ओवर रियर डेल्ट फ्लाई', sets: 2, scheme: '2 × 12', weight: '3–5 kg × 2', defaultKg: '3', photo: 'pec-fly', cue: 'हल्का आगे झुककर डंबल को बाहर की तरफ उठाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '5. बाइसेप्स और ट्राइसेप्स',
+                            exercises: [
+                                { id: 'd5-e9', name: 'कंसंट्रेशन डंबल कर्ल', sets: 2, scheme: '2 × 12', weight: '5–7.5 kg', defaultKg: '5', photo: 'bicep-curl', cue: 'कोहनी को अंदरूनी जांघ से टिकाकर धीरे कर्ल करें।', bw: false },
+                                { id: 'd5-e10', name: 'डंबल किकबैक', sets: 2, scheme: '2 × 12', weight: '4–5 kg × 2', defaultKg: '4', photo: 'overhead-tricep', cue: 'ऊपरी बांह को पीठ के समानांतर रखकर हाथ पीछे सीधा करें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'abs',
+                            title: '6. पेट (Abs)',
+                            exercises: [
+                                { id: 'd5-e11', name: 'पैलोफ़ प्रेस केबल कोर होल्ड', sets: 2, scheme: '2 × 12/साइड', weight: '7.5–10 kg', defaultKg: '7.5', photo: 'cable-machine', cue: 'केबल हैंडल को छाती के सामने सीधा धकेलकर कोर स्थिर रखें।', bw: false },
+                                { id: 'd5-e12', name: 'टो टैप्स', sets: 2, scheme: '2 × 12', weight: 'बॉडीवेट', defaultKg: '', photo: 'leg-raise', cue: 'घुटने 90° मोड़कर बारी-बारी पंजों से फर्श को छुएं।', bw: true }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: 6,
+                    shortName: 'शनि',
+                    fullName: 'शनिवार',
+                    focus: 'लाइट पंप और रिकवरी · 50–60 मिनट',
+                    sections: [
+                        {
+                            id: 'legs',
+                            title: '1. लेग्स (पैर)',
+                            exercises: [
+                                { id: 'd6-e1', name: 'लेग प्रेस लाइट पंप', sets: 3, scheme: '3 × 15', weight: '35–40 kg', defaultKg: '35', photo: 'leg-press', cue: 'हल्के वजन से बिना रुके स्मूद 15 रेप्स लगाएं।', bw: false },
+                                { id: 'd6-e2', name: 'सीटेड काफ़ रेज', sets: 2, scheme: '2 × 15', weight: '20–25 kg', defaultKg: '20', photo: 'calf-raise', cue: 'एड़ियों को पूरा ऊपर उठाएं और धीरे नीचे लाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'chest',
+                            title: '2. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'd6-e3', name: 'पेक डेक फ्लाई', sets: 3, scheme: '3 × 12', weight: '15–20 kg', defaultKg: '15', photo: 'pec-fly', cue: 'छाती में अच्छा खिंचाव और संकुचन महसूस करें।', bw: false },
+                                { id: 'd6-e4', name: 'मशीन चेस्ट प्रेस', sets: 2, scheme: '2 × 12', weight: '15–20 kg', defaultKg: '15', photo: 'chest-press', cue: 'आसान और नियंत्रित गति से रेप्स पूरे करें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'back',
+                            title: '3. बैक (पीठ)',
+                            exercises: [
+                                { id: 'd6-e5', name: 'लैट पुलडाउन लाइट', sets: 3, scheme: '3 × 12', weight: '20–25 kg', defaultKg: '22.5', photo: 'lat-pulldown', cue: 'पीठ की मांसपेशियों पर फोकस करते हुए खींचें।', bw: false },
+                                { id: 'd6-e6', name: 'सीटेड केबल रो', sets: 2, scheme: '2 × 12', weight: '20 kg', defaultKg: '20', photo: 'cable-row', cue: 'सीधी कमर के साथ स्मूद रोइंग करें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '4. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'd6-e7', name: 'मशीन लेटरल रेज', sets: 2, scheme: '2 × 15', weight: '10–15 kg', defaultKg: '10', photo: 'machine-shoulder', cue: 'कोहनियों से पैड को कंधों की ऊँचाई तक उठाएं।', bw: false },
+                                { id: 'd6-e8', name: 'डंबल शोल्डर प्रेस', sets: 2, scheme: '2 × 12', weight: '5 kg × 2', defaultKg: '5', photo: 'shoulder-press', cue: 'हल्के डंबल से कंधों का ब्लड फ्लो बढ़ाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '5. बाइसेप्स और ट्राइसेप्स',
+                            exercises: [
+                                { id: 'd6-e9', name: 'अल्टरनेटिंग डंबल कर्ल', sets: 2, scheme: '2 × 12', weight: '5–7.5 kg × 2', defaultKg: '5', photo: 'bicep-curl', cue: 'एक-एक हाथ से नियंत्रित कर्ल लगाएं।', bw: false },
+                                { id: 'd6-e10', name: 'स्ट्रेट-बार केबल पुशडाउन', sets: 2, scheme: '2 × 12', weight: '12–15 kg', defaultKg: '12.5', photo: 'tricep-pushdown', cue: 'कलाई सीधी रखकर बार नीचे दबाएं।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'abs',
+                            title: '6. पेट (Abs)',
+                            exercises: [
+                                { id: 'd6-e11', name: 'प्लैंक होल्ड', sets: 2, scheme: '2 × 35 सेकंड', weight: 'बॉडीवेट', defaultKg: '', photo: 'plank', cue: 'पेट को टाइट रखें और सामान्य सांस लेते रहें।', bw: true },
+                                { id: 'd6-e12', name: 'बाइसिकल क्रंच धीमी गति से', sets: 2, scheme: '2 × 12', weight: 'बॉडीवेट', defaultKg: '', photo: 'crunch', cue: 'धीमी और नियंत्रित गति से विपरीत कोहनी को घुटने की ओर लाएं।', bw: true }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: 7,
+                    shortName: 'Push',
+                    fullName: 'A real push day',
+                    focus: 'Push Day · चेस्ट / शोल्डर / ट्राइसेप्स · 7 एक्सरसाइज × 3 सेट',
+                    isPush: true,
+                    sections: [
+                        {
+                            id: 'chest',
+                            title: '1. चेस्ट (छाती)',
+                            exercises: [
+                                { id: 'p-e1', name: 'Incline Dumbbell Press (इनक्लाइन डंबल प्रेस)', sets: 3, scheme: '3 × 8–10 reps', weight: '12.5–17.5 kg (per hand)', defaultKg: '15', photo: 'bench-press', cue: 'ऊपरी छाती (Upper Chest) पर फोकस, धीरे नीचे लाएँ और पूरा स्ट्रेच लें।', bw: false },
+                                { id: 'p-e2', name: 'Flat Barbell Bench Press (फ्लैट बार्बेल बेंच प्रेस)', sets: 3, scheme: '3 × 6–8 reps', weight: '40–50 kg (barbell total)', defaultKg: '45', photo: 'bench-press', cue: '"Rest fully" (2–3 मिनट आराम) और "Go heavy" — नियंत्रित फॉर्म के साथ भारी वजन उठाएँ।', bw: false },
+                                { id: 'p-e5', name: 'Cable Fly (केबल फ्लाई)', sets: 3, scheme: '3 × 12 reps', weight: '7.5–12.5 kg (per side)', defaultKg: '10', photo: 'cable-fly', cue: '"Squeeze" — बीच में हाथ मिलाते समय 1 सेकंड के लिए छाती को टाइट निचोड़ें।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'shoulders',
+                            title: '2. शोल्डर (कंधे)',
+                            exercises: [
+                                { id: 'p-e3', name: 'Seated Dumbbell Shoulder Press (सीटेड डंबल शोल्डर प्रेस)', sets: 3, scheme: '3 × 8–10 reps', weight: '10–12.5 kg (per hand)', defaultKg: '10', photo: 'shoulder-press', cue: 'दो चेस्ट प्रेस के बाद कंधे थक चुके होंगे, इसलिए हल्के-मध्यम वजन से साफ रेप्स करें।', bw: false },
+                                { id: 'p-e4', name: 'Lateral Raise (लेटरल रेज)', sets: 3, scheme: '3 × 12–15 reps', weight: '4–5 kg (per hand)', defaultKg: '4', photo: 'lateral-raise', cue: 'बिना झटका दिए कोहनियों को साइड में कंधे की ऊँचाई तक उठाएँ।', bw: false }
+                            ]
+                        },
+                        {
+                            id: 'arms',
+                            title: '3. ट्राइसेप्स (Triceps)',
+                            exercises: [
+                                { id: 'p-e6', name: 'Overhead Cable Extension (ओवरहेड केबल एक्सटेंशन)', sets: 3, scheme: '3 × 10–12 reps', weight: '15–20 kg', defaultKg: '15', photo: 'overhead-tricep', cue: 'ट्राइसेप्स के लॉन्ग हेड के लिए कोहनियाँ स्थिर रखकर पूरा स्ट्रेच दें।', bw: false },
+                                { id: 'p-e7', name: 'Triceps Pushdowns (ट्राइसेप्स पुशडाउन)', sets: 3, scheme: '3 × 12–15 reps', weight: '15–22.5 kg', defaultKg: '17.5', photo: 'tricep-pushdown', cue: 'फिनिशर मूवमेंट — कोहनियाँ शरीर के पास लॉक रखें और नीचे पूरा दबाएँ।', bw: false }
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            // Safe Storage Wrapper (works even in sandboxed iframes where localStorage is blocked)
+            var memoryStorage = {};
+            function storageGet(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+                }
+            }
+
+            function storageSet(key, value) {
+                try {
+                    window.localStorage.setItem(key, value);
+                } catch (e) {
+                    memoryStorage[key] = value;
+                }
+            }
+
+            // App State
+            var jsWeekday = new Date().getDay();
+            var defaultDay = (jsWeekday >= 1 && jsWeekday <= 6) ? jsWeekday : 1;
+            var activeDay = parseInt(storageGet('fb6_active_day'), 10);
+            if (!(activeDay >= 1 && activeDay <= 7)) {
+                activeDay = defaultDay;
+            }
+
+            var activeMuscle = 'all';
+            var completedSets = {};
+            var savedWeights = {};
+
+            try {
+                var rawSets = storageGet('fb6_completed_sets');
+                if (rawSets) completedSets = JSON.parse(rawSets) || {};
+            } catch (e) {
+                completedSets = {};
+            }
+
+            try {
+                var rawWeights = storageGet('fb6_saved_weights');
+                if (rawWeights) savedWeights = JSON.parse(rawWeights) || {};
+            } catch (e) {
+                savedWeights = {};
+            }
+
+            // DOM References
+            var dayChipsEl = document.getElementById('day-chips');
+            var dayTitleEl = document.getElementById('day-title');
+            var daySubtitleEl = document.getElementById('day-subtitle');
+            var progressTextEl = document.getElementById('progress-text');
+            var progressBarEl = document.getElementById('progress-bar');
+            var musclePillsEl = document.getElementById('muscle-pills');
+            var workoutContainerEl = document.getElementById('workout-container');
+            var pushSummaryContainerEl = document.getElementById('push-summary-container');
+            var resetDayBtn = document.getElementById('reset-day-btn');
+
+            // Modal References
+            var photoModalEl = document.getElementById('photo-modal');
+            var modalCardBox = document.getElementById('modal-card-box');
+            var modalCloseBtn = document.getElementById('modal-close-btn');
+            var modalTitleEl = document.getElementById('modal-title');
+            var modalMetaEl = document.getElementById('modal-meta');
+            var modalImgEl = document.getElementById('modal-img');
+            var modalCueEl = document.getElementById('modal-cue');
+
+            // Toast Helper
+            var toastEl = document.getElementById('toast');
+            var toastTimer = null;
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastEl.classList.remove('show');
+                }, 2000);
+            }
+
+            // Lookup Exercise by ID in current or all days
+            function findExerciseById(exId) {
+                for (var d = 0; d < WORKOUT_DAYS.length; d++) {
+                    var secs = WORKOUT_DAYS[d].sections;
+                    for (var s = 0; s < secs.length; s++) {
+                        var exs = secs[s].exercises;
+                        for (var e = 0; e < exs.length; e++) {
+                            if (exs[e].id === exId) return exs[e];
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function getActiveDayData() {
+                for (var i = 0; i < WORKOUT_DAYS.length; i++) {
+                    if (WORKOUT_DAYS[i].day === activeDay) return WORKOUT_DAYS[i];
+                }
+                return WORKOUT_DAYS[0];
+            }
+
+            // Render Top Day Chips (सोम to शनि)
+            function renderDayChips() {
+                dayChipsEl.innerHTML = '';
+                for (var i = 0; i < WORKOUT_DAYS.length; i++) {
+                    var d = WORKOUT_DAYS[i];
+                    var total = 0;
+                    var done = 0;
+                    for (var s = 0; s < d.sections.length; s++) {
+                        var exList = d.sections[s].exercises;
+                        for (var e = 0; e < exList.length; e++) {
+                            var ex = exList[e];
+                            total += ex.sets;
+                            for (var k = 1; k <= ex.sets; k++) {
+                                if (completedSets[ex.id + '-s' + k]) done++;
+                            }
+                        }
+                    }
+
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'day-chip' + (d.isPush ? ' push-chip' : '') + (d.day === activeDay ? ' active' : '');
+                    btn.setAttribute('data-day', String(d.day));
+                    btn.textContent = d.shortName;
+
+                    if (total > 0 && done === total) {
+                        var dot = document.createElement('span');
+                        dot.className = 'day-dot';
+                        btn.appendChild(dot);
+                    }
+
+                    dayChipsEl.appendChild(btn);
+                }
+            }
+
+            // Update Progress Bar & Counter
+            function updateProgress() {
+                var dayData = getActiveDayData();
+                var totalSets = 0;
+                var doneSets = 0;
+
+                for (var s = 0; s < dayData.sections.length; s++) {
+                    var exList = dayData.sections[s].exercises;
+                    for (var e = 0; e < exList.length; e++) {
+                        var ex = exList[e];
+                        totalSets += ex.sets;
+                        for (var k = 1; k <= ex.sets; k++) {
+                            if (completedSets[ex.id + '-s' + k]) doneSets++;
+                        }
+                    }
+                }
+
+                var pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+                progressTextEl.textContent = doneSets + '/' + totalSets + ' सेट';
+                progressBarEl.style.width = pct + '%';
+            }
+
+            // Render Workout Cards for Selected Day & Muscle Filter
+            function renderWorkout() {
+                var dayData = getActiveDayData();
+                dayTitleEl.textContent = dayData.isPush ? dayData.fullName : (dayData.fullName + ' · फुल बॉडी');
+                daySubtitleEl.textContent = dayData.focus;
+
+                workoutContainerEl.innerHTML = '';
+                if (dayData.isPush) {
+                    pushSummaryContainerEl.innerHTML =
+                        '<details class="info-details" open>' +
+                        '  <summary class="info-summary">' +
+                        '    <span>Push Day नोट्स और रील डिबेट</span>' +
+                        '    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                        '      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>' +
+                        '    </svg>' +
+                        '  </summary>' +
+                        '  <div class="push-summary-card" style="border:none; border-top:1px solid var(--border); border-radius:0;">' +
+                        '    <ul class="push-summary-list">' +
+                        '      <li>• <strong>वॉल्यूम टिप:</strong> 7 एक्सरसाइज × 3 सेट थोड़ा ज़्यादा वॉल्यूम हो सकता है; अगर थकान ज़्यादा हो तो 1 ट्राइसेप्स एक्सरसाइज कम कर सकते हैं।</li>' +
+                        '      <li>• <strong>ऑर्डर टिप:</strong> अगर आप भारी बेंच प्रेस करना चाहते हैं, तो Flat Bench को Incline से पहले कर सकते हैं।</li>' +
+                        '    </ul>' +
+                        '    <div class="push-summary-badge">CHEST / SHOULDERS / TRICEPS / ALL COVERED</div>' +
+                        '  </div>' +
+                        '</details>';
+                    pushSummaryContainerEl.classList.remove('hidden');
+                } else {
+                    pushSummaryContainerEl.innerHTML = '';
+                    pushSummaryContainerEl.classList.add('hidden');
+                }
+
+                for (var s = 0; s < dayData.sections.length; s++) {
+                    var sec = dayData.sections[s];
+                    if (activeMuscle !== 'all' && activeMuscle !== sec.id) continue;
+
+                    var secEl = document.createElement('section');
+                    secEl.className = 'muscle-section';
+
+                    var heading = document.createElement('h2');
+                    heading.className = 'section-heading';
+                    heading.textContent = sec.title;
+                    secEl.appendChild(heading);
+
+                    for (var e = 0; e < sec.exercises.length; e++) {
+                        var ex = sec.exercises[e];
+                        var doneCount = 0;
+                        for (var k = 1; k <= ex.sets; k++) {
+                            if (completedSets[ex.id + '-s' + k]) doneCount++;
+                        }
+                        var isAllDone = doneCount === ex.sets;
+
+                        var card = document.createElement('article');
+                        card.className = 'ex-card' + (isAllDone ? ' completed' : '');
+
+                        // Top Row: Photo + Text
+                        var topRow = document.createElement('div');
+                        topRow.className = 'ex-top';
+
+                        var thumbBtn = document.createElement('button');
+                        thumbBtn.type = 'button';
+                        thumbBtn.className = 'ex-thumb-btn';
+                        thumbBtn.setAttribute('data-zoom', ex.id);
+                        thumbBtn.setAttribute('aria-label', ex.name + ' फ़ोटो ज़ूम करें');
+
+                        var img = document.createElement('img');
+                        img.className = 'ex-thumb-img';
+                        img.loading = 'lazy';
+                        img.alt = ex.name;
+                        img.src = PHOTOS[ex.photo] || FALLBACK_IMG;
+                        img.onerror = function () {
+                            this.onerror = null;
+                            this.src = FALLBACK_IMG;
+                        };
+                        thumbBtn.appendChild(img);
+
+                        var infoDiv = document.createElement('div');
+                        infoDiv.className = 'ex-info';
+
+                        var titleEl = document.createElement('h3');
+                        titleEl.className = 'ex-name';
+                        titleEl.textContent = ex.name;
+
+                        var presEl = document.createElement('div');
+                        presEl.className = 'ex-prescription';
+                        presEl.textContent = ex.scheme + ' · ' + ex.weight;
+
+                        var cueEl = document.createElement('p');
+                        cueEl.className = 'ex-cue';
+                        cueEl.textContent = ex.cue;
+
+                        infoDiv.appendChild(titleEl);
+                        infoDiv.appendChild(presEl);
+                        infoDiv.appendChild(cueEl);
+
+                        topRow.appendChild(thumbBtn);
+                        topRow.appendChild(infoDiv);
+                        card.appendChild(topRow);
+
+                        // Bottom Row: Set Buttons + Kg Input
+                        var bottomRow = document.createElement('div');
+                        bottomRow.className = 'ex-bottom';
+
+                        var setGroup = document.createElement('div');
+                        setGroup.className = 'set-group';
+
+                        for (var setNum = 1; setNum <= ex.sets; setNum++) {
+                            var isDone = !!completedSets[ex.id + '-s' + setNum];
+                            var setBtn = document.createElement('button');
+                            setBtn.type = 'button';
+                            setBtn.className = 'set-btn' + (isDone ? ' done' : '');
+                            setBtn.setAttribute('data-ex', ex.id);
+                            setBtn.setAttribute('data-set', String(setNum));
+                            setBtn.textContent = (isDone ? '✓ ' : '') + 'Set ' + setNum;
+                            setGroup.appendChild(setBtn);
+                        }
+
+                        bottomRow.appendChild(setGroup);
+
+                        if (ex.bw) {
+                            var bwSpan = document.createElement('span');
+                            bwSpan.className = 'bw-badge';
+                            bwSpan.textContent = 'बॉडीवेट';
+                            bottomRow.appendChild(bwSpan);
+                        } else {
+                            var kgBox = document.createElement('div');
+                            kgBox.className = 'kg-box';
+
+                            var kgInput = document.createElement('input');
+                            kgInput.type = 'number';
+                            kgInput.inputMode = 'decimal';
+                            kgInput.step = '0.5';
+                            kgInput.min = '0';
+                            kgInput.className = 'kg-input';
+                            kgInput.placeholder = ex.defaultKg;
+                            kgInput.value = savedWeights[ex.id] || '';
+                            kgInput.setAttribute('data-weight-ex', ex.id);
+                            kgInput.setAttribute('aria-label', ex.name + ' वजन kg');
+
+                            var unitSpan = document.createElement('span');
+                            unitSpan.className = 'kg-unit';
+                            unitSpan.textContent = 'kg';
+
+                            kgBox.appendChild(kgInput);
+                            kgBox.appendChild(unitSpan);
+                            bottomRow.appendChild(kgBox);
+                        }
+
+                        card.appendChild(bottomRow);
+                        secEl.appendChild(card);
+                    }
+
+                    workoutContainerEl.appendChild(secEl);
+                }
+
+                updateProgress();
+            }
+
+            // Event Delegation: Day Chips
+            dayChipsEl.addEventListener('click', function (e) {
+                var chip = e.target.closest('[data-day]');
+                if (!chip) return;
+                var picked = parseInt(chip.getAttribute('data-day'), 10);
+                if (picked >= 1 && picked <= 7) {
+                    activeDay = picked;
+                    storageSet('fb6_active_day', String(activeDay));
+                    renderDayChips();
+                    renderWorkout();
+                }
+            });
+
+            // Event Delegation: Muscle Filter Pills
+            musclePillsEl.addEventListener('click', function (e) {
+                var pill = e.target.closest('[data-muscle]');
+                if (!pill) return;
+                activeMuscle = pill.getAttribute('data-muscle') || 'all';
+                var allPills = musclePillsEl.querySelectorAll('.muscle-pill');
+                for (var i = 0; i < allPills.length; i++) {
+                    if (allPills[i].getAttribute('data-muscle') === activeMuscle) {
+                        allPills[i].classList.add('active');
+                    } else {
+                        allPills[i].classList.remove('active');
+                    }
+                }
+                renderWorkout();
+            });
+
+            // Event Delegation: Set Toggle & Photo Zoom
+            workoutContainerEl.addEventListener('click', function (e) {
+                var setBtn = e.target.closest('[data-set]');
+                if (setBtn) {
+                    var exId = setBtn.getAttribute('data-ex');
+                    var setNum = setBtn.getAttribute('data-set');
+                    var key = exId + '-s' + setNum;
+                    if (completedSets[key]) {
+                        delete completedSets[key];
+                    } else {
+                        completedSets[key] = true;
+                        showToast('Set ' + setNum + ' पूरा · 60–90s आराम करें');
+                    }
+                    storageSet('fb6_completed_sets', JSON.stringify(completedSets));
+                    renderDayChips();
+                    renderWorkout();
+                    return;
+                }
+
+                var zoomBtn = e.target.closest('[data-zoom]');
+                if (zoomBtn) {
+                    var targetEx = findExerciseById(zoomBtn.getAttribute('data-zoom'));
+                    if (targetEx) {
+                        openPhotoModal(targetEx);
+                    }
+                }
+            });
+
+            // Event Delegation: Weight Input Persistence
+            workoutContainerEl.addEventListener('input', function (e) {
+                var inp = e.target.closest('[data-weight-ex]');
+                if (!inp) return;
+                var exId = inp.getAttribute('data-weight-ex');
+                savedWeights[exId] = inp.value;
+                storageSet('fb6_saved_weights', JSON.stringify(savedWeights));
+            });
+
+            // Reset Current Day Progress
+            resetDayBtn.addEventListener('click', function () {
+                var dayData = getActiveDayData();
+                for (var s = 0; s < dayData.sections.length; s++) {
+                    var exList = dayData.sections[s].exercises;
+                    for (var e = 0; e < exList.length; e++) {
+                        var ex = exList[e];
+                        delete savedWeights[ex.id];
+                        for (var k = 1; k <= ex.sets; k++) {
+                            delete completedSets[ex.id + '-s' + k];
+                        }
+                    }
+                }
+                storageSet('fb6_completed_sets', JSON.stringify(completedSets));
+                storageSet('fb6_saved_weights', JSON.stringify(savedWeights));
+                renderDayChips();
+                renderWorkout();
+                showToast(dayData.fullName + ' का डेटा रीसेट हो गया');
+            });
+
+            // Lightbox Modal Controls
+            function openPhotoModal(ex) {
+                modalTitleEl.textContent = ex.name;
+                modalMetaEl.textContent = ex.scheme + ' · ' + ex.weight;
+                modalCueEl.textContent = ex.cue;
+                modalImgEl.alt = ex.name;
+                modalImgEl.src = PHOTOS[ex.photo] || FALLBACK_IMG;
+                modalImgEl.onerror = function () {
+                    this.onerror = null;
+                    this.src = FALLBACK_IMG;
+                };
+                photoModalEl.classList.remove('hidden');
+            }
+
+            function closePhotoModal() {
+                photoModalEl.classList.add('hidden');
+            }
+
+            modalCloseBtn.addEventListener('click', closePhotoModal);
+            photoModalEl.addEventListener('click', function (e) {
+                if (!modalCardBox.contains(e.target)) {
+                    closePhotoModal();
+                }
+            });
+
+            // Bottom Rest Timer Controls
+            var timerDisplayEl = document.getElementById('timer-display');
+            var timerLabelEl = document.getElementById('timer-label');
+            var timerDotEl = document.getElementById('timer-dot');
+            var btn60s = document.getElementById('btn-60s');
+            var btn90s = document.getElementById('btn-90s');
+            var btnPause = document.getElementById('btn-pause');
+            var btnResetTimer = document.getElementById('btn-reset-timer');
+
+            var timerId = null;
+            var secondsLeft = 60;
+            var isPaused = false;
+
+            function formatMMSS(sec) {
+                var m = Math.floor(sec / 60);
+                var s = sec % 60;
+                return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+            }
+
+            function startTimer(duration) {
+                if (timerId) clearInterval(timerId);
+                secondsLeft = duration;
+                isPaused = false;
+
+                btnPause.classList.remove('hidden');
+                btnResetTimer.classList.remove('hidden');
+                btnPause.textContent = 'रोकें';
+                timerDotEl.className = 'status-dot running';
+                timerLabelEl.textContent = duration + 's आराम चल रहा है';
+                timerDisplayEl.textContent = formatMMSS(secondsLeft);
+
+                timerId = setInterval(function () {
+                    if (isPaused) return;
+                    secondsLeft--;
+                    timerDisplayEl.textContent = formatMMSS(secondsLeft);
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerId);
+                        timerId = null;
+                        timerDotEl.className = 'status-dot';
+                        timerLabelEl.textContent = 'आराम पूरा · अगला सेट';
+                        btnPause.classList.add('hidden');
+                        showToast('आराम पूरा! अगला सेट शुरू करें');
+                    }
+                }, 1000);
+            }
+
+            btn60s.addEventListener('click', function () { startTimer(60); });
+            btn90s.addEventListener('click', function () { startTimer(90); });
+
+            btnPause.addEventListener('click', function () {
+                isPaused = !isPaused;
+                btnPause.textContent = isPaused ? 'चलाएं' : 'रोकें';
+                timerLabelEl.textContent = isPaused ? 'रुका हुआ' : 'आराम चल रहा है';
+                timerDotEl.className = isPaused ? 'status-dot paused' : 'status-dot running';
+            });
+
+            btnResetTimer.addEventListener('click', function () {
+                if (timerId) clearInterval(timerId);
+                timerId = null;
+                secondsLeft = 60;
+                isPaused = false;
+                timerDisplayEl.textContent = '01:00';
+                timerLabelEl.textContent = 'रेस्ट टाइमर';
+                timerDotEl.className = 'status-dot';
+                btnPause.classList.add('hidden');
+                btnResetTimer.classList.add('hidden');
+            });
+
+            // Initial Render
+            renderDayChips();
+            renderWorkout();
+        })();
+    </script>
+</body>
+</html>
